@@ -179,7 +179,7 @@ class ClipBasedHeadEstimator(BaseModule):
             if head.shape:
                 if not sample:
                     raise ValueError(
-                        "Cannot reshape non-sampled probabilisitic outputs"
+                        "Cannot reshape non-sampled probabilistic outputs"
                     )
                 outputs[head.name] = outputs[head.name].reshape(*head.shape)
 
