@@ -34,7 +34,7 @@ if __name__ == "__main__":
         "--pretrained-model",
         default="stabilityai/stable-point-aware-3d",
         type=str,
-        help="Path to the pretrained model. Could be either a huggingface model id is or a local path. Default: 'stabilityai/stable-point-aware-3d'",
+        help="Path to the pretrained model. Could be either a huggingface model id or a local path. Default: 'stabilityai/stable-point-aware-3d'",
     )
     parser.add_argument(
         "--foreground-ratio",
