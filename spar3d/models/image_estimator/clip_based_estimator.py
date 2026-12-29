@@ -49,6 +49,8 @@ class ClipBasedHeadEstimator(BaseModule):
         self.model, _ = alpha_clip.load(
             self.cfg.model, download_root=os.environ.get("ALPHA_CLIP_PATH", None)
         )  # change to your own ckpt path
+        if get_device() == "cpu":
+            self.model.float()
         self.model.eval()
 
         if not hasattr(self.model.visual, "input_resolution"):
@@ -121,7 +123,7 @@ class ClipBasedHeadEstimator(BaseModule):
             mean=OPENAI_DATASET_MEAN,
             std=OPENAI_DATASET_STD,
         )(cond_image)
-        if get_device() != "mps":
+        if get_device() == "cuda":
             mask = Normalize(0.5, 0.26)(mask).half()
             image_features = self.model.visual(cond_image.half(), mask).float()
         else:
